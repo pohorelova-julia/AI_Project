@@ -4,9 +4,6 @@ def set_background(url=None, dark_mode=False, dim_background=0.5):
     """
     Встановлює фонове зображення з можливістю затемнення.
     Параметри:
-        url (str): URL зображення
-        dark_mode (bool): темний режим для блока контенту
-        dim_background (float): ступінь затемнення (0.0 – без змін, 1.0 – чорний)
     """
     if url is None:
         url = "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=1200"
@@ -23,7 +20,6 @@ def set_background(url=None, dark_mode=False, dim_background=0.5):
         button_text = "#1E140A"
         textarea_bg = "#2A2A2A"
         alert_bg = "#3A3228"
-        placeholder_color = "#AAAAAA"
     else:
         card_bg = "#FFFFFF"
         card_text = "#2E1A0F"
@@ -32,7 +28,6 @@ def set_background(url=None, dark_mode=False, dim_background=0.5):
         button_text = "white"
         textarea_bg = "#F9F5F0"
         alert_bg = "#F0E6DB"
-        placeholder_color = "#666666"
 
     st.markdown(f"""
     <style>
@@ -89,10 +84,6 @@ def set_background(url=None, dark_mode=False, dim_background=0.5):
             background: {textarea_bg};
             border: 1px solid #D3C1B0;
             color: {card_text};
-        }}
-        .stTextArea textarea::placeholder {{
-            color: {placeholder_color};
-            opacity: 1;   /* гарантує читабельність */
         }}
 
         /* ----- Повідомлення ----- */
