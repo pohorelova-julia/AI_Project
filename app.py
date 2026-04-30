@@ -2,6 +2,7 @@ import streamlit as st
 import os
 import json
 import re
+from urllib.parse import quote
 from dotenv import load_dotenv
 from google import genai
 
@@ -12,11 +13,10 @@ from config import AVAILABLE_MODELS, DEFAULT_BG_URL
 # Завантаження змінних оточення
 load_dotenv()
 
-# ---------- Налаштування сторінки (має бути першим викликом Streamlit) ----------
+# ---------- Налаштування сторінки ----------
 st.set_page_config(page_title="Порадник читача", page_icon="📚", layout="centered")
 
 # ---------- Застосування фону та стилів ----------
-# Можна регулювати затемнення: 0.8 – досить темно
 set_background(url=DEFAULT_BG_URL, dim_background=0.8)
 
 # ---------- Заголовок ----------
@@ -60,14 +60,23 @@ if st.button("📖 Порадити книгу"):
                 st.stop()
             st.success("✨ Результат із кешу:")
             for i, book in enumerate(books, 1):
-                st.subheader(f"{i}. {book.get('title', 'Без назви')}")
-                st.markdown(f"**Автор:** {book.get('author', 'Невідомо')}")
-                st.markdown(f"**Жанр:** {book.get('genre', 'Невідомо')}")
-                st.markdown(f"**Чому ця книга?** {book.get('reason', '')}")
-                st.divider()
+                title = book.get('title', 'Без назви')
+                author = book.get('author', 'Невідомо')
+                query = quote(f"{title} {author} книга")
+                google_url = f"https://www.google.com/search?q={query}"
+                with st.container():
+                    # Клікабельна назва з білим кольором
+                    st.markdown(f"""
+                    <h4 style='margin-bottom: 0.2rem;'>
+                        {i}. <a href='{google_url}' target='_blank' rel='noopener noreferrer' style='color: #FFFFFF; text-decoration: underline;'>{title}</a>
+                    </h4>
+                    """, unsafe_allow_html=True)
+                    st.markdown(f"**Автор:** {author}")
+                    st.markdown(f"**Жанр:** {book.get('genre', 'Невідомо')}")
+                    st.markdown(f"**Чому ця книга?** {book.get('reason', '')}")
+                    st.divider()
         else:
             with st.spinner("Шукаємо ідеальну книгу для вас..."):
-                # Промпт із захистом від нецільових запитів
                 prompt = f"""Ти — бібліотечний порадник із глибоким розумінням емоцій та літератури.
 Твоє єдине завдання — рекомендувати книги виключно на основі настрою або літературних уподобань користувача.
 Якщо запит не є описом настрою, емоційного стану чи побажання щодо книг (наприклад, «як приготувати борщ», «котра година», «напиши код» тощо), тобі заборонено на нього відповідати по суті.
@@ -129,9 +138,18 @@ if st.button("📖 Порадити книгу"):
                 # Відображення результатів
                 st.success("✨ Ось що нам вдалося знайти:")
                 for i, book in enumerate(books, 1):
+                    title = book.get('title', 'Без назви')
+                    author = book.get('author', 'Невідомо')
+                    query = quote(f"{title} {author} книга")
+                    google_url = f"https://www.google.com/search?q={query}"
                     with st.container():
-                        st.subheader(f"{i}. {book.get('title', 'Без назви')}")
-                        st.markdown(f"**Автор:** {book.get('author', 'Невідомо')}")
+                        # Клікабельна назва з білим кольором
+                        st.markdown(f"""
+                        <h4 style='margin-bottom: 0.2rem;'>
+                            {i}. <a href='{google_url}' target='_blank' rel='noopener noreferrer' style='color: #FFFFFF; text-decoration: underline;'>{title}</a>
+                        </h4>
+                        """, unsafe_allow_html=True)
+                        st.markdown(f"**Автор:** {author}")
                         st.markdown(f"**Жанр:** {book.get('genre', 'Невідомо')}")
                         st.markdown(f"**Чому ця книга?** {book.get('reason', '')}")
                         st.divider()
