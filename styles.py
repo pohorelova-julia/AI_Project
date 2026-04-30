@@ -4,6 +4,9 @@ def set_background(url=None, dark_mode=False, dim_background=0.5):
     """
     Встановлює фонове зображення з можливістю затемнення.
     Параметри:
+        url (str): URL зображення
+        dark_mode (bool): темний режим для блока контенту
+        dim_background (float): ступінь затемнення (0.0 – без змін, 1.0 – чорний)
     """
     if url is None:
         url = "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=1200"
@@ -19,7 +22,9 @@ def set_background(url=None, dark_mode=False, dim_background=0.5):
         button_hover = "#D4AF37"
         button_text = "#1E140A"
         textarea_bg = "#2A2A2A"
-        alert_bg = "#3A3228"
+        alert_bg = "#4A4038"
+        alert_text = "#F5E7D3"
+        placeholder_color = "#AAAAAA"
     else:
         card_bg = "#FFFFFF"
         card_text = "#2E1A0F"
@@ -27,7 +32,9 @@ def set_background(url=None, dark_mode=False, dim_background=0.5):
         button_hover = "#8B6B5A"
         button_text = "white"
         textarea_bg = "#F9F5F0"
-        alert_bg = "#F0E6DB"
+        alert_bg = "#EADFD2"      # трохи темніший, щоб виділятись на білому
+        alert_text = "#1A0D06"    # майже чорний, максимальна читабельність
+        placeholder_color = "#666666"
 
     st.markdown(f"""
     <style>
@@ -85,12 +92,21 @@ def set_background(url=None, dark_mode=False, dim_background=0.5):
             border: 1px solid #D3C1B0;
             color: {card_text};
         }}
+        .stTextArea textarea::placeholder {{
+            color: {placeholder_color};
+            opacity: 1;
+        }}
 
-        /* ----- Повідомлення ----- */
+        /* ----- Повідомлення (success, warning, error, info) ----- */
         .stAlert {{
             background-color: {alert_bg};
-            color: {card_text};
+            color: {alert_text};
             border-left: 4px solid {button_bg};
+            font-weight: 500;               /* трохи жирніший текст */
+        }}
+        /* Перевизначаємо колір тексту в самому блоці, щоб гарантовано працювало */
+        .stAlert > div {{
+            color: {alert_text};
         }}
     </style>
     """, unsafe_allow_html=True)
