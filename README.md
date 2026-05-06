@@ -22,7 +22,7 @@
 Виконайте наведені нижче кроки, щоб запустити проєкт локально.
 
 ### 1. Клонуйте репозиторій:
-git clone <посилання-на-ваш-репозиторій>
+git clone https://github.com/pohorelova-julia/AI_Project.git
 2. Створити віртуальне оточення:
 python -m venv .venv
 source .venv/bin/activate для Linux/Mac або .venv\Scripts\activate для Windows.
